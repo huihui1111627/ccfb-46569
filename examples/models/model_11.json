@@ -1,0 +1,268 @@
+{
+  "name": "model_11.json",
+  "seed": 11,
+  "inputs": [
+    "input_image",
+    "input_feat"
+  ],
+  "outputs": [
+    "t_9",
+    "input_image",
+    "input_feat"
+  ],
+  "tensors": {
+    "input_feat": {
+      "name": "input_feat",
+      "shape": [
+        1,
+        16
+      ],
+      "dtype": "fp32",
+      "is_input": true
+    },
+    "input_image": {
+      "name": "input_image",
+      "shape": [
+        1,
+        2,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "is_input": true
+    },
+    "t_0": {
+      "name": "t_0",
+      "shape": [
+        1,
+        2,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "producer": "op_0_sigmoid"
+    },
+    "t_1": {
+      "name": "t_1",
+      "shape": [
+        1,
+        2,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "producer": "op_1_softmax"
+    },
+    "t_2": {
+      "name": "t_2",
+      "shape": [
+        1,
+        2,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "producer": "op_2_tanh"
+    },
+    "t_3": {
+      "name": "t_3",
+      "shape": [
+        1,
+        2,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "producer": "op_3_tanh"
+    },
+    "t_4": {
+      "name": "t_4",
+      "shape": [
+        1,
+        2,
+        6,
+        26
+      ],
+      "dtype": "fp32",
+      "producer": "op_4_concat"
+    },
+    "t_5": {
+      "name": "t_5",
+      "shape": [
+        1,
+        2,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "producer": "op_5_softmax"
+    },
+    "t_6": {
+      "name": "t_6",
+      "shape": [
+        1,
+        2,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "producer": "op_6_mul"
+    },
+    "t_7": {
+      "name": "t_7",
+      "shape": [
+        1,
+        2,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "producer": "op_7_tanh"
+    },
+    "t_8": {
+      "name": "t_8",
+      "shape": [
+        1,
+        4,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "producer": "op_8_concat"
+    },
+    "t_9": {
+      "name": "t_9",
+      "shape": [
+        1,
+        2,
+        6,
+        13
+      ],
+      "dtype": "fp32",
+      "producer": "op_9_add"
+    }
+  },
+  "ops": [
+    {
+      "name": "op_0_sigmoid",
+      "type": "sigmoid",
+      "inputs": [
+        "input_image"
+      ],
+      "outputs": [
+        "t_0"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_1_softmax",
+      "type": "softmax",
+      "inputs": [
+        "input_image"
+      ],
+      "outputs": [
+        "t_1"
+      ],
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_2_tanh",
+      "type": "tanh",
+      "inputs": [
+        "t_0"
+      ],
+      "outputs": [
+        "t_2"
+      ],
+      "min_precision": "int8"
+    },
+    {
+      "name": "op_3_tanh",
+      "type": "tanh",
+      "inputs": [
+        "t_0"
+      ],
+      "outputs": [
+        "t_3"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_4_concat",
+      "type": "concat",
+      "inputs": [
+        "input_image",
+        "t_1"
+      ],
+      "outputs": [
+        "t_4"
+      ],
+      "attrs": {
+        "axis": 3
+      },
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_5_softmax",
+      "type": "softmax",
+      "inputs": [
+        "t_0"
+      ],
+      "outputs": [
+        "t_5"
+      ],
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_6_mul",
+      "type": "mul",
+      "inputs": [
+        "t_2",
+        "t_3"
+      ],
+      "outputs": [
+        "t_6"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_7_tanh",
+      "type": "tanh",
+      "inputs": [
+        "t_6"
+      ],
+      "outputs": [
+        "t_7"
+      ],
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_8_concat",
+      "type": "concat",
+      "inputs": [
+        "t_5",
+        "t_0"
+      ],
+      "outputs": [
+        "t_8"
+      ],
+      "attrs": {
+        "axis": 1
+      },
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_9_add",
+      "type": "add",
+      "inputs": [
+        "t_3",
+        "t_5"
+      ],
+      "outputs": [
+        "t_9"
+      ],
+      "min_precision": "fp32"
+    }
+  ],
+  "abs_tol": 0.06001
+}

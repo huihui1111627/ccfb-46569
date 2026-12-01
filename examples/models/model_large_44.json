@@ -1,0 +1,841 @@
+{
+  "name": "model_large_44.json",
+  "seed": 44,
+  "inputs": [
+    "input_image",
+    "input_feat"
+  ],
+  "outputs": [
+    "t_23",
+    "t_1",
+    "t_11"
+  ],
+  "tensors": {
+    "b_14": {
+      "name": "b_14",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 814066496662805168,
+      "is_weight": true
+    },
+    "b_17": {
+      "name": "b_17",
+      "shape": [
+        7
+      ],
+      "dtype": "fp32",
+      "init_seed": 3778236802253150313,
+      "is_weight": true
+    },
+    "b_19": {
+      "name": "b_19",
+      "shape": [
+        12
+      ],
+      "dtype": "fp32",
+      "init_seed": 9164651940474245847,
+      "is_weight": true
+    },
+    "b_23": {
+      "name": "b_23",
+      "shape": [
+        5
+      ],
+      "dtype": "fp32",
+      "init_seed": 1159032683352167915,
+      "is_weight": true
+    },
+    "bn_mean_12": {
+      "name": "bn_mean_12",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 6166573078351417132,
+      "is_weight": true
+    },
+    "bn_mean_21": {
+      "name": "bn_mean_21",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 5577347532980093308,
+      "is_weight": true
+    },
+    "bn_mean_7": {
+      "name": "bn_mean_7",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 8420592634304977960,
+      "is_weight": true
+    },
+    "bn_offset_12": {
+      "name": "bn_offset_12",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 3406074767502410391,
+      "is_weight": true
+    },
+    "bn_offset_21": {
+      "name": "bn_offset_21",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 1110441901304492777,
+      "is_weight": true
+    },
+    "bn_offset_7": {
+      "name": "bn_offset_7",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 8838009330961487882,
+      "is_weight": true
+    },
+    "bn_scale_12": {
+      "name": "bn_scale_12",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 5942053858662158490,
+      "is_weight": true
+    },
+    "bn_scale_21": {
+      "name": "bn_scale_21",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 3100844693096396970,
+      "is_weight": true
+    },
+    "bn_scale_7": {
+      "name": "bn_scale_7",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 787336506785415862,
+      "is_weight": true
+    },
+    "bn_var_12": {
+      "name": "bn_var_12",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 692039650026199647,
+      "is_weight": true,
+      "init_dist": "positive"
+    },
+    "bn_var_21": {
+      "name": "bn_var_21",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 6373261748785185832,
+      "is_weight": true,
+      "init_dist": "positive"
+    },
+    "bn_var_7": {
+      "name": "bn_var_7",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 6637949996850891402,
+      "is_weight": true,
+      "init_dist": "positive"
+    },
+    "input_feat": {
+      "name": "input_feat",
+      "shape": [
+        1,
+        8
+      ],
+      "dtype": "fp32",
+      "is_input": true
+    },
+    "input_image": {
+      "name": "input_image",
+      "shape": [
+        1,
+        4,
+        10,
+        16
+      ],
+      "dtype": "fp32",
+      "is_input": true
+    },
+    "t_0": {
+      "name": "t_0",
+      "shape": [
+        1,
+        4,
+        10,
+        16
+      ],
+      "dtype": "fp32",
+      "producer": "op_0_sigmoid"
+    },
+    "t_1": {
+      "name": "t_1",
+      "shape": [
+        1,
+        4,
+        10,
+        16
+      ],
+      "dtype": "fp32",
+      "producer": "op_1_tanh"
+    },
+    "t_10": {
+      "name": "t_10",
+      "shape": [
+        1,
+        4,
+        10,
+        16
+      ],
+      "dtype": "fp32",
+      "producer": "op_10_tanh"
+    },
+    "t_11": {
+      "name": "t_11",
+      "shape": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_11_mul"
+    },
+    "t_12": {
+      "name": "t_12",
+      "shape": [
+        1,
+        4,
+        10,
+        16
+      ],
+      "dtype": "fp32",
+      "producer": "op_12_batchnorm"
+    },
+    "t_13": {
+      "name": "t_13",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "producer": "op_13_sigmoid"
+    },
+    "t_14": {
+      "name": "t_14",
+      "shape": [
+        1,
+        4,
+        12,
+        18
+      ],
+      "dtype": "fp32",
+      "producer": "op_14_depthwise_conv2d"
+    },
+    "t_15": {
+      "name": "t_15",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "producer": "op_15_sigmoid"
+    },
+    "t_16": {
+      "name": "t_16",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "producer": "op_16_tanh"
+    },
+    "t_17": {
+      "name": "t_17",
+      "shape": [
+        1,
+        7,
+        1,
+        1
+      ],
+      "dtype": "fp32",
+      "producer": "op_17_conv2d"
+    },
+    "t_18": {
+      "name": "t_18",
+      "shape": [
+        1,
+        4,
+        1,
+        2
+      ],
+      "dtype": "fp32",
+      "producer": "op_18_pool2d"
+    },
+    "t_19": {
+      "name": "t_19",
+      "shape": [
+        1,
+        12,
+        8,
+        16
+      ],
+      "dtype": "fp32",
+      "producer": "op_19_conv2d"
+    },
+    "t_2": {
+      "name": "t_2",
+      "shape": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_2_pool2d"
+    },
+    "t_20": {
+      "name": "t_20",
+      "shape": [
+        12,
+        5,
+        1,
+        1
+      ],
+      "dtype": "fp32",
+      "producer": "op_20_conv2d"
+    },
+    "t_21": {
+      "name": "t_21",
+      "shape": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_21_batchnorm"
+    },
+    "t_22": {
+      "name": "t_22",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "producer": "op_22_sigmoid"
+    },
+    "t_23": {
+      "name": "t_23",
+      "shape": [
+        1,
+        5,
+        7,
+        16
+      ],
+      "dtype": "fp32",
+      "producer": "op_23_conv2d"
+    },
+    "t_3": {
+      "name": "t_3",
+      "shape": [
+        1,
+        4,
+        10,
+        16
+      ],
+      "dtype": "fp32",
+      "producer": "op_3_relu"
+    },
+    "t_4": {
+      "name": "t_4",
+      "shape": [
+        1,
+        3
+      ],
+      "dtype": "fp32",
+      "producer": "op_4_matmul"
+    },
+    "t_5": {
+      "name": "t_5",
+      "shape": [
+        1,
+        4,
+        10,
+        16
+      ],
+      "dtype": "fp32",
+      "producer": "op_5_sigmoid"
+    },
+    "t_6": {
+      "name": "t_6",
+      "shape": [
+        1,
+        4,
+        1,
+        2
+      ],
+      "dtype": "fp32",
+      "producer": "op_6_pool2d"
+    },
+    "t_7": {
+      "name": "t_7",
+      "shape": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_7_batchnorm"
+    },
+    "t_8": {
+      "name": "t_8",
+      "shape": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_8_sigmoid"
+    },
+    "t_9": {
+      "name": "t_9",
+      "shape": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_9_pool2d"
+    },
+    "w_conv2d_17": {
+      "name": "w_conv2d_17",
+      "shape": [
+        7,
+        4,
+        1,
+        1
+      ],
+      "dtype": "fp32",
+      "init_seed": 2695321288639394287,
+      "is_weight": true
+    },
+    "w_conv2d_19": {
+      "name": "w_conv2d_19",
+      "shape": [
+        12,
+        4,
+        3,
+        1
+      ],
+      "dtype": "fp32",
+      "init_seed": 5579399705666463191,
+      "is_weight": true
+    },
+    "w_conv2d_20": {
+      "name": "w_conv2d_20",
+      "shape": [
+        5,
+        4,
+        3,
+        1
+      ],
+      "dtype": "fp32",
+      "init_seed": 5862923720565137327,
+      "is_weight": true
+    },
+    "w_conv2d_23": {
+      "name": "w_conv2d_23",
+      "shape": [
+        5,
+        12,
+        2,
+        1
+      ],
+      "dtype": "fp32",
+      "init_seed": 2000338407304460541,
+      "is_weight": true
+    },
+    "w_depthwise_conv2d_14": {
+      "name": "w_depthwise_conv2d_14",
+      "shape": [
+        4,
+        1,
+        1,
+        1
+      ],
+      "dtype": "fp32",
+      "init_seed": 2896605838772229871,
+      "is_weight": true
+    },
+    "w_matmul_4": {
+      "name": "w_matmul_4",
+      "shape": [
+        8,
+        3
+      ],
+      "dtype": "fp32",
+      "init_seed": 2221962488150602390,
+      "is_weight": true
+    }
+  },
+  "ops": [
+    {
+      "name": "op_0_sigmoid",
+      "type": "sigmoid",
+      "inputs": [
+        "input_image"
+      ],
+      "outputs": [
+        "t_0"
+      ],
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_1_tanh",
+      "type": "tanh",
+      "inputs": [
+        "input_image"
+      ],
+      "outputs": [
+        "t_1"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_2_pool2d",
+      "type": "pool2d",
+      "inputs": [
+        "t_0"
+      ],
+      "outputs": [
+        "t_2"
+      ],
+      "attrs": {
+        "kernel": 2,
+        "pad": 0,
+        "stride": 2
+      },
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_3_relu",
+      "type": "relu",
+      "inputs": [
+        "t_0"
+      ],
+      "outputs": [
+        "t_3"
+      ],
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_4_matmul",
+      "type": "matmul",
+      "inputs": [
+        "input_feat",
+        "w_matmul_4"
+      ],
+      "outputs": [
+        "t_4"
+      ],
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_5_sigmoid",
+      "type": "sigmoid",
+      "inputs": [
+        "t_0"
+      ],
+      "outputs": [
+        "t_5"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_6_pool2d",
+      "type": "pool2d",
+      "inputs": [
+        "t_2"
+      ],
+      "outputs": [
+        "t_6"
+      ],
+      "attrs": {
+        "kernel": 3,
+        "pad": 0,
+        "stride": 3
+      },
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_7_batchnorm",
+      "type": "batchnorm",
+      "inputs": [
+        "t_2",
+        "bn_scale_7",
+        "bn_offset_7",
+        "bn_mean_7",
+        "bn_var_7"
+      ],
+      "outputs": [
+        "t_7"
+      ],
+      "attrs": {
+        "eps": 0.001
+      },
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_8_sigmoid",
+      "type": "sigmoid",
+      "inputs": [
+        "t_7"
+      ],
+      "outputs": [
+        "t_8"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_9_pool2d",
+      "type": "pool2d",
+      "inputs": [
+        "input_image"
+      ],
+      "outputs": [
+        "t_9"
+      ],
+      "attrs": {
+        "kernel": 2,
+        "pad": 0,
+        "stride": 2
+      },
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_10_tanh",
+      "type": "tanh",
+      "inputs": [
+        "input_image"
+      ],
+      "outputs": [
+        "t_10"
+      ],
+      "min_precision": "int8"
+    },
+    {
+      "name": "op_11_mul",
+      "type": "mul",
+      "inputs": [
+        "t_2",
+        "t_9"
+      ],
+      "outputs": [
+        "t_11"
+      ],
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_12_batchnorm",
+      "type": "batchnorm",
+      "inputs": [
+        "input_image",
+        "bn_scale_12",
+        "bn_offset_12",
+        "bn_mean_12",
+        "bn_var_12"
+      ],
+      "outputs": [
+        "t_12"
+      ],
+      "attrs": {
+        "eps": 0.001
+      },
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_13_sigmoid",
+      "type": "sigmoid",
+      "inputs": [
+        "bn_var_12"
+      ],
+      "outputs": [
+        "t_13"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_14_depthwise_conv2d",
+      "type": "depthwise_conv2d",
+      "inputs": [
+        "t_1",
+        "w_depthwise_conv2d_14",
+        "b_14"
+      ],
+      "outputs": [
+        "t_14"
+      ],
+      "attrs": {
+        "pad": 1,
+        "stride": 1
+      },
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_15_sigmoid",
+      "type": "sigmoid",
+      "inputs": [
+        "b_14"
+      ],
+      "outputs": [
+        "t_15"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_16_tanh",
+      "type": "tanh",
+      "inputs": [
+        "bn_offset_12"
+      ],
+      "outputs": [
+        "t_16"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_17_conv2d",
+      "type": "conv2d",
+      "inputs": [
+        "t_6",
+        "w_conv2d_17",
+        "b_17"
+      ],
+      "outputs": [
+        "t_17"
+      ],
+      "attrs": {
+        "pad": 0,
+        "stride": 2
+      },
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_18_pool2d",
+      "type": "pool2d",
+      "inputs": [
+        "t_9"
+      ],
+      "outputs": [
+        "t_18"
+      ],
+      "attrs": {
+        "kernel": 3,
+        "pad": 0,
+        "stride": 3
+      },
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_19_conv2d",
+      "type": "conv2d",
+      "inputs": [
+        "t_12",
+        "w_conv2d_19",
+        "b_19"
+      ],
+      "outputs": [
+        "t_19"
+      ],
+      "attrs": {
+        "pad": 0,
+        "stride": 1
+      },
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_20_conv2d",
+      "type": "conv2d",
+      "inputs": [
+        "w_conv2d_19",
+        "w_conv2d_20"
+      ],
+      "outputs": [
+        "t_20"
+      ],
+      "attrs": {
+        "pad": 0,
+        "stride": 2
+      },
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_21_batchnorm",
+      "type": "batchnorm",
+      "inputs": [
+        "t_11",
+        "bn_scale_21",
+        "bn_offset_21",
+        "bn_mean_21",
+        "bn_var_21"
+      ],
+      "outputs": [
+        "t_21"
+      ],
+      "attrs": {
+        "eps": 0.001
+      },
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_22_sigmoid",
+      "type": "sigmoid",
+      "inputs": [
+        "t_13"
+      ],
+      "outputs": [
+        "t_22"
+      ],
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_23_conv2d",
+      "type": "conv2d",
+      "inputs": [
+        "t_19",
+        "w_conv2d_23",
+        "b_23"
+      ],
+      "outputs": [
+        "t_23"
+      ],
+      "attrs": {
+        "pad": 0,
+        "stride": 1
+      },
+      "min_precision": "fp32"
+    }
+  ],
+  "abs_tol": 0.08001
+}

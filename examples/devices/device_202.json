@@ -1,0 +1,210 @@
+{
+  "name": "phone_0202",
+  "vendor": "Delta",
+  "has_accelerator": true,
+  "npu": {
+    "name": "npu_e2ff",
+    "supported_ops": {
+      "add": [
+        "fp32",
+        "fp16"
+      ],
+      "batchnorm": [
+        "fp32",
+        "fp16"
+      ],
+      "concat": [
+        "fp32",
+        "fp16"
+      ],
+      "depthwise_conv2d": [
+        "fp16"
+      ],
+      "matmul": [
+        "fp32",
+        "fp16"
+      ],
+      "relu": [
+        "fp16"
+      ],
+      "sigmoid": [
+        "fp32",
+        "fp16"
+      ],
+      "tanh": [
+        "fp32",
+        "fp16"
+      ]
+    }
+  },
+  "memory_bytes": 359424,
+  "host_memory_bytes": 1048576,
+  "timing_us": {
+    "add": {
+      "cpu": {
+        "fixed_us": 32,
+        "per_elem_us": 0.096,
+        "per_mac_us": 0.049
+      },
+      "npu": {
+        "fixed_us": 88,
+        "per_elem_us": 0.031,
+        "per_mac_us": 0.006
+      }
+    },
+    "batchnorm": {
+      "cpu": {
+        "fixed_us": 16,
+        "per_elem_us": 0.089,
+        "per_mac_us": 0.03
+      },
+      "npu": {
+        "fixed_us": 20,
+        "per_elem_us": 0.01,
+        "per_mac_us": 0.008
+      }
+    },
+    "concat": {
+      "cpu": {
+        "fixed_us": 30,
+        "per_elem_us": 0.139,
+        "per_mac_us": 0.07
+      },
+      "npu": {
+        "fixed_us": 42,
+        "per_elem_us": 0.057,
+        "per_mac_us": 0.013
+      }
+    },
+    "conv2d": {
+      "cpu": {
+        "fixed_us": 5,
+        "per_elem_us": 0.15,
+        "per_mac_us": 0.036
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "depthwise_conv2d": {
+      "cpu": {
+        "fixed_us": 40,
+        "per_elem_us": 0.02,
+        "per_mac_us": 0.058
+      },
+      "npu": {
+        "fixed_us": 57,
+        "per_elem_us": 0.015,
+        "per_mac_us": 0.018
+      }
+    },
+    "matmul": {
+      "cpu": {
+        "fixed_us": 7,
+        "per_elem_us": 0.071,
+        "per_mac_us": 0.049
+      },
+      "npu": {
+        "fixed_us": 56,
+        "per_elem_us": 0.011,
+        "per_mac_us": 0.013
+      }
+    },
+    "mul": {
+      "cpu": {
+        "fixed_us": 4,
+        "per_elem_us": 0.076,
+        "per_mac_us": 0.061
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "pool2d": {
+      "cpu": {
+        "fixed_us": 11,
+        "per_elem_us": 0.093,
+        "per_mac_us": 0.023
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "relu": {
+      "cpu": {
+        "fixed_us": 11,
+        "per_elem_us": 0.155,
+        "per_mac_us": 0.038
+      },
+      "npu": {
+        "fixed_us": 49,
+        "per_elem_us": 0.039,
+        "per_mac_us": 0.008
+      }
+    },
+    "reshape": {
+      "cpu": {
+        "fixed_us": 16,
+        "per_elem_us": 0.199,
+        "per_mac_us": 0.048
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "sigmoid": {
+      "cpu": {
+        "fixed_us": 16,
+        "per_elem_us": 0.215,
+        "per_mac_us": 0.04
+      },
+      "npu": {
+        "fixed_us": 53,
+        "per_elem_us": 0.023,
+        "per_mac_us": 0.004
+      }
+    },
+    "softmax": {
+      "cpu": {
+        "fixed_us": 11,
+        "per_elem_us": 0.021,
+        "per_mac_us": 0.035
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "tanh": {
+      "cpu": {
+        "fixed_us": 27,
+        "per_elem_us": 0.147,
+        "per_mac_us": 0.078
+      },
+      "npu": {
+        "fixed_us": 59,
+        "per_elem_us": 0.018,
+        "per_mac_us": 0.007
+      }
+    },
+    "transpose": {
+      "cpu": {
+        "fixed_us": 7,
+        "per_elem_us": 0.102,
+        "per_mac_us": 0.046
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    }
+  },
+  "link": {
+    "host_to_npu_mbps": 6244,
+    "npu_to_host_mbps": 10987
+  }
+}

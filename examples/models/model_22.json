@@ -1,0 +1,344 @@
+{
+  "name": "model_22.json",
+  "seed": 22,
+  "inputs": [
+    "input_image",
+    "input_feat"
+  ],
+  "outputs": [
+    "t_9",
+    "bn_var_4",
+    "t_8"
+  ],
+  "tensors": {
+    "bn_mean_0": {
+      "name": "bn_mean_0",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 2703082356734414180,
+      "is_weight": true
+    },
+    "bn_mean_4": {
+      "name": "bn_mean_4",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 1824471732644465101,
+      "is_weight": true
+    },
+    "bn_offset_0": {
+      "name": "bn_offset_0",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 6858162488622761493,
+      "is_weight": true
+    },
+    "bn_offset_4": {
+      "name": "bn_offset_4",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 2017995080395137807,
+      "is_weight": true
+    },
+    "bn_scale_0": {
+      "name": "bn_scale_0",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 8426977010330021293,
+      "is_weight": true
+    },
+    "bn_scale_4": {
+      "name": "bn_scale_4",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 9099095394357317979,
+      "is_weight": true
+    },
+    "bn_var_0": {
+      "name": "bn_var_0",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 783400046626498613,
+      "is_weight": true,
+      "init_dist": "positive"
+    },
+    "bn_var_4": {
+      "name": "bn_var_4",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "init_seed": 4209907657628747795,
+      "is_weight": true,
+      "init_dist": "positive"
+    },
+    "input_feat": {
+      "name": "input_feat",
+      "shape": [
+        1,
+        8
+      ],
+      "dtype": "fp32",
+      "is_input": true
+    },
+    "input_image": {
+      "name": "input_image",
+      "shape": [
+        1,
+        4,
+        16,
+        6
+      ],
+      "dtype": "fp32",
+      "is_input": true
+    },
+    "t_0": {
+      "name": "t_0",
+      "shape": [
+        1,
+        4,
+        16,
+        6
+      ],
+      "dtype": "fp32",
+      "producer": "op_0_batchnorm"
+    },
+    "t_1": {
+      "name": "t_1",
+      "shape": [
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_1_concat"
+    },
+    "t_2": {
+      "name": "t_2",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "producer": "op_2_relu"
+    },
+    "t_3": {
+      "name": "t_3",
+      "shape": [
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_3_concat"
+    },
+    "t_4": {
+      "name": "t_4",
+      "shape": [
+        1,
+        4,
+        16,
+        6
+      ],
+      "dtype": "fp32",
+      "producer": "op_4_batchnorm"
+    },
+    "t_5": {
+      "name": "t_5",
+      "shape": [
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_5_add"
+    },
+    "t_6": {
+      "name": "t_6",
+      "shape": [
+        4
+      ],
+      "dtype": "fp32",
+      "producer": "op_6_add"
+    },
+    "t_7": {
+      "name": "t_7",
+      "shape": [
+        1,
+        4,
+        5,
+        2
+      ],
+      "dtype": "fp32",
+      "producer": "op_7_pool2d"
+    },
+    "t_8": {
+      "name": "t_8",
+      "shape": [
+        1,
+        4,
+        16,
+        6
+      ],
+      "dtype": "fp32",
+      "producer": "op_8_softmax"
+    },
+    "t_9": {
+      "name": "t_9",
+      "shape": [
+        8
+      ],
+      "dtype": "fp32",
+      "producer": "op_9_add"
+    }
+  },
+  "ops": [
+    {
+      "name": "op_0_batchnorm",
+      "type": "batchnorm",
+      "inputs": [
+        "input_image",
+        "bn_scale_0",
+        "bn_offset_0",
+        "bn_mean_0",
+        "bn_var_0"
+      ],
+      "outputs": [
+        "t_0"
+      ],
+      "attrs": {
+        "eps": 0.001
+      },
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_1_concat",
+      "type": "concat",
+      "inputs": [
+        "bn_offset_0",
+        "bn_mean_0"
+      ],
+      "outputs": [
+        "t_1"
+      ],
+      "attrs": {
+        "axis": 0
+      },
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_2_relu",
+      "type": "relu",
+      "inputs": [
+        "bn_mean_0"
+      ],
+      "outputs": [
+        "t_2"
+      ],
+      "min_precision": "int8"
+    },
+    {
+      "name": "op_3_concat",
+      "type": "concat",
+      "inputs": [
+        "t_2",
+        "bn_mean_0"
+      ],
+      "outputs": [
+        "t_3"
+      ],
+      "attrs": {
+        "axis": 0
+      },
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_4_batchnorm",
+      "type": "batchnorm",
+      "inputs": [
+        "t_0",
+        "bn_scale_4",
+        "bn_offset_4",
+        "bn_mean_4",
+        "bn_var_4"
+      ],
+      "outputs": [
+        "t_4"
+      ],
+      "attrs": {
+        "eps": 0.001
+      },
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_5_add",
+      "type": "add",
+      "inputs": [
+        "t_3",
+        "t_1"
+      ],
+      "outputs": [
+        "t_5"
+      ],
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_6_add",
+      "type": "add",
+      "inputs": [
+        "bn_mean_0",
+        "bn_var_0"
+      ],
+      "outputs": [
+        "t_6"
+      ],
+      "min_precision": "int8"
+    },
+    {
+      "name": "op_7_pool2d",
+      "type": "pool2d",
+      "inputs": [
+        "t_0"
+      ],
+      "outputs": [
+        "t_7"
+      ],
+      "attrs": {
+        "kernel": 3,
+        "pad": 0,
+        "stride": 3
+      },
+      "min_precision": "fp16"
+    },
+    {
+      "name": "op_8_softmax",
+      "type": "softmax",
+      "inputs": [
+        "input_image"
+      ],
+      "outputs": [
+        "t_8"
+      ],
+      "min_precision": "fp32"
+    },
+    {
+      "name": "op_9_add",
+      "type": "add",
+      "inputs": [
+        "t_1",
+        "t_3"
+      ],
+      "outputs": [
+        "t_9"
+      ],
+      "min_precision": "fp32"
+    }
+  ],
+  "abs_tol": 0.09601
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>菌识 · 端侧部署编译器</title>
+<style>
+  :root {
+    --bg: #0f1419; --panel: #18202b; --panel2: #1f2937; --line: #2b3646;
+    --text: #e6edf3; --muted: #8b98a8; --npu: #38bdf8; --cpu: #f59e0b;
+    --good: #34d399; --bad: #f87171; --accent: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    padding: 18px 28px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  }
+  header h1 { font-size: 20px; margin: 0; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  main { padding: 22px 28px; max-width: 1280px; margin: 0 auto; }
+  .controls {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px; margin-bottom: 20px;
+  }
+  label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+  select {
+    width: 100%; background: var(--panel2); color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px;
+    font-size: 14px;
+  }
+  button {
+    align-self: end; background: var(--accent); color: #121217;
+    border: none; border-radius: 8px; padding: 10px 22px;
+    font-weight: 600; font-size: 14px; cursor: pointer;
+  }
+  button:disabled { opacity: .5; cursor: wait; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px;
+  }
+  .card h3 { margin: 0 0 10px; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .metric { font-size: 26px; font-weight: 700; }
+  .metric small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .ok { color: var(--good); } .warn { color: var(--bad); }
+  section.block {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px; margin-bottom: 20px;
+  }
+  section.block > h2 {
+    margin: 0 0 14px; font-size: 15px; display: flex; gap: 10px; align-items: center;
+  }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+  .dot.npu { background: var(--npu); } .dot.cpu { background: var(--cpu); }
+  /* pipeline / segment view */
+  .pipeline { display: flex; gap: 0; overflow-x: auto; padding-bottom: 8px; }
+  .seg {
+    border-radius: 10px; padding: 10px 12px; min-width: 130px;
+    border: 1px solid var(--line); position: relative; flex-shrink: 0;
+  }
+  .seg.npu { background: rgba(56,189,248,.10); border-color: rgba(56,189,248,.45); }
+  .seg.cpu { background: rgba(245,158,11,.10); border-color: rgba(245,158,11,.45); }
+  .seg .seg-head { font-weight: 600; font-size: 12px; margin-bottom: 7px; display: flex; justify-content: space-between; }
+  .seg .chip {
+    display: block; font-size: 11px; color: var(--muted);
+    background: var(--panel2); border-radius: 6px; padding: 3px 7px; margin: 4px 0;
+  }
+  .seg .chip.npu { color: var(--npu); } .seg .chip.cpu { color: var(--cpu); }
+  .arrow {
+    align-self: center; color: var(--accent); padding: 0 6px;
+    font-size: 11px; text-align: center; flex-shrink: 0; white-space: pre;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+  .badge {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+  }
+  .badge.npu { background: rgba(56,189,248,.18); color: var(--npu); }
+  .badge.cpu { background: rgba(245,158,11,.18); color: var(--cpu); }
+  .badge.prec { background: rgba(167,139,250,.18); color: var(--accent); }
+  .muted { color: var(--muted); }
+  .bar { height: 8px; border-radius: 4px; background: var(--panel2); overflow: hidden; min-width: 90px; }
+  .bar > i { display: block; height: 100%; border-radius: 4px; }
+  .bar > i.npu { background: var(--npu); } .bar > i.cpu { background: var(--cpu); }
+  .membar > i { background: var(--good); }
+  .membar.warn > i { background: var(--bad); }
+  .note { font-size: 12px; color: var(--muted); }
+  .empty { color: var(--muted); text-align: center; padding: 60px 0; }
+  .err {
+    background: rgba(248,113,113,.12); border: 1px solid rgba(248,113,113,.4);
+    color: var(--bad); padding: 12px 16px; border-radius: 10px; margin-bottom: 18px;
+  }
+  code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍄 菌识 MushroomCC</h1>
+  <span class="sub">野生菌识别模型 · 端侧部署编译器 — 选模型与机型,查看算子放置、切分、数据搬运、耗时与内存</span>
+</header>
+<main>
+  <div class="controls">
+    <div>
+      <label for="modelSel">模型(算子计算图)</label>
+      <select id="modelSel"></select>
+    </div>
+    <div>
+      <label for="deviceSel">目标机型</label>
+      <select id="deviceSel"></select>
+    </div>
+    <button id="runBtn">编译部署</button>
+  </div>
+
+  <div id="errorBox" style="display:none" class="err"></div>
+  <div id="emptyHint" class="empty">请选择模型和机型后点击「编译部署」</div>
+  <div id="result" style="display:none">
+
+    <div class="grid">
+      <div class="card"><h3>执行段数</h3><div class="metric" id="mSegs"></div></div>
+      <div class="card"><h3>跨段数据搬运</h3><div class="metric" id="mMoves"></div></div>
+      <div class="card"><h3>预计总耗时(耗时表估算)</h3><div class="metric" id="mEst"></div></div>
+      <div class="card"><h3>模拟实测耗时</h3><div class="metric" id="mMeas"></div></div>
+      <div class="card"><h3>NPU 内存峰值 / 上限</h3><div class="metric" id="mNPU"></div></div>
+      <div class="card"><h3>主机内存峰值 / 上限</h3><div class="metric" id="mHost"></div></div>
+      <div class="card"><h3>与 fp32 参考实现最大误差</h3>
+        <div class="metric" id="mDiff"></div></div>
+    </div>
+
+    <section class="block">
+      <h2>执行流水线(连续算子合并为同处执行的段,段间为数据搬运)
+        <span class="legend"><span><span class="dot npu"></span>NPU 加速器</span>
+        <span><span class="dot cpu"></span>CPU 普通处理器</span></span>
+      </h2>
+      <div class="pipeline" id="pipeline"></div>
+    </section>
+
+    <section class="block">
+      <h2>逐算子放置决策</h2>
+      <table>
+        <thead><tr>
+          <th>#</th><th>算子</th><th>类型</th><th>处理器</th><th>实际精度</th>
+          <th>最低精度要求</th><th>所属段</th><th>估算耗时 μs</th><th>实测耗时 μs</th><th>退回/说明</th>
+        </tr></thead>
+        <tbody id="opRows"></tbody>
+      </table>
+    </section>
+
+    <section class="block">
+      <h2>段详情(内存峰值按实际存储精度计算)</h2>
+      <table>
+        <thead><tr>
+          <th>段</th><th>处理器</th><th>算子数</th><th>内存峰值</th><th>内存上限</th><th>占用</th><th>估算耗时 μs</th><th>切分原因</th>
+        </tr></thead>
+        <tbody id="segRows"></tbody>
+      </table>
+    </section>
+
+    <section class="block">
+      <h2>跨段数据搬运明细</h2>
+      <table>
+        <thead><tr><th>张量</th><th>方向</th><th>大小</th><th>形状</th><th>数据类型</th></tr></thead>
+        <tbody id="moveRows"></tbody>
+      </table>
+    </section>
+
+    <section class="block">
+      <h2>机型能力核对(部署前逐算子检查)</h2>
+      <table>
+        <thead><tr><th>算子</th><th>类型</th><th>NPU 可运行</th><th>NPU 精度</th><th>不可放置原因</th></tr></thead>
+        <tbody id="eligRows"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmtBytes = n => {
+  if (n >= 1048576) return (n/1048576).toFixed(2) + ' MB';
+  if (n >= 1024) return (n/1024).toFixed(1) + ' KB';
+  return n + ' B';
+};
+const fmtUS = us => us >= 1000 ? (us/1000).toFixed(2) + ' ms' : us.toFixed(1) + ' μs';
+
+async function loadLists() {
+  const [models, devices] = await Promise.all([
+    fetch('/api/models').then(r => r.json()),
+    fetch('/api/devices').then(r => r.json()),
+  ]);
+  $('modelSel').innerHTML = models.map(m =>
+    `<option value="${m.file}">${m.name} (${m.num_ops} 算子 / ${m.num_tensors} 张量, 容差 ${m.abs_tol.toFixed(4)})</option>`).join('');
+  $('deviceSel').innerHTML = devices.map(d =>
+    `<option value="${d.file}">${d.vendor} ${d.name}${d.has_accelerator ? ' · ' + d.npu_name : ' · 无加速器'}</option>`).join('');
+}
+
+$('runBtn').onclick = async () => {
+  const btn = $('runBtn');
+  btn.disabled = true; btn.textContent = '编译中…';
+  $('errorBox').style.display = 'none';
+  try {
+    const model = encodeURIComponent($('modelSel').value);
+    const device = encodeURIComponent($('deviceSel').value);
+    const resp = await fetch(`/api/compile?model=${model}&device=${device}`);
+    if (!resp.ok) throw new Error(await resp.text());
+    render(await resp.json());
+  } catch (e) {
+    $('errorBox').style.display = 'block';
+    $('errorBox').textContent = '编译失败: ' + e.message;
+    $('result').style.display = 'none';
+    $('emptyHint').style.display = 'none';
+  } finally {
+    btn.disabled = false; btn.textContent = '编译部署';
+  }
+};
+
+function render(r) {
+  $('emptyHint').style.display = 'none';
+  $('result').style.display = 'block';
+  const p = r.plan;
+  $('mSegs').innerHTML = `${p.segments.length} <small>段</small>`;
+  $('mMoves').innerHTML = `${p.moves.length} <small>次 / ${fmtBytes(p.total_move_bytes)}</small>`;
+  $('mEst').innerHTML = `${fmtUS(p.estimated_us)}`;
+  $('mMeas').innerHTML = `${fmtUS(p.measured_us)}
+    <small class="muted">偏差 ${(100*Math.abs(p.measured_us-p.estimated_us)/p.estimated_us).toFixed(2)}%</small>`;
+  const npu = r.device_info;
+  $('mNPU').innerHTML = npu.has_accelerator
+    ? `${fmtBytes(p.peak_npu_bytes)} <small>/ ${fmtBytes(npu.memory_bytes)}</small>`
+    : '<small>无 NPU</small>';
+  $('mHost').innerHTML = `${fmtBytes(p.peak_host_bytes)} <small>/ ${fmtBytes(npu.host_memory_bytes)}</small>`;
+  $('mDiff').innerHTML = `${r.reference_max_abs_diff.toExponential(2)}
+    <small class="${r.within_tolerance ? 'ok' : 'warn'}">容差 ${r.abs_tol.toExponential(2)} · ${r.within_tolerance ? '✓ 一致' : '✗ 超差'}</small>`;
+
+  renderPipeline(r);
+  renderOps(r);
+  renderSegments(r);
+  renderMoves(r);
+  renderEligibility(r);
+}
+
+function renderPipeline(r) {
+  const p = r.plan;
+  const parts = [];
+  p.segments.forEach((s, i) => {
+    if (i > 0) {
+      const between = p.moves.filter(m => {
+        const prevOps = new Set(p.segments[i-1].ops);
+        return r.graph.tensors[m.tensor_name] && prevOps.has(r.graph.tensors[m.tensor_name].producer);
+      });
+      const bytes = between.reduce((a, m) => a + m.bytes, 0);
+      parts.push(`<div class="arrow">⇄<br>${fmtBytes(bytes)}</div>`);
+    }
+    const chips = s.ops.map(n =>
+      `<span class="chip ${s.processor}">${n.replace(/^op_\d+_/, '')}</span>`).join('');
+    parts.push(`<div class="seg ${s.processor}">
+      <div class="seg-head"><span>段 ${s.index}</span>
+        <span class="badge ${s.processor}">${s.processor.toUpperCase()}</span></div>
+      ${chips}
+      <div class="note">峰值 ${fmtBytes(s.peak_bytes)} · ${fmtUS(s.estimate_us)}</div>
+    </div>`);
+  });
+  $('pipeline').innerHTML = parts.join('');
+}
+
+function renderOps(r) {
+  const rows = r.plan.decisions.map((d, i) => `<tr>
+    <td class="muted">${i+1}</td>
+    <td><code>${d.name}</code></td>
+    <td>${d.type}</td>
+    <td><span class="badge ${d.processor}">${d.processor.toUpperCase()}</span></td>
+    <td><span class="badge prec">${d.precision}</span></td>
+    <td class="muted">${d.min_precision}</td>
+    <td>段 ${d.segment_index}</td>
+    <td>${d.estimated_us.toFixed(1)}</td>
+    <td>${d.measured_us.toFixed(1)}</td>
+    <td class="note">${d.fallback ? '↩ ' + d.fallback_note : '—'}</td>
+  </tr>`);
+  $('opRows').innerHTML = rows.join('');
+}
+
+function renderSegments(r) {
+  $('segRows').innerHTML = r.plan.segments.map(s => {
+    const pct = Math.min(100, 100*s.peak_bytes/s.memory_limit);
+    const warn = pct > 90 ? ' warn' : '';
+    return `<tr>
+      <td>段 ${s.index}</td>
+      <td><span class="badge ${s.processor}">${s.processor.toUpperCase()}</span></td>
+      <td>${s.ops.length}</td>
+      <td>${fmtBytes(s.peak_bytes)}</td>
+      <td>${fmtBytes(s.memory_limit)}</td>
+      <td><div class="bar membar${warn}"><i style="width:${pct}%"></i></div>
+        <span class="note">${pct.toFixed(1)}%</span></td>
+      <td>${s.estimate_us.toFixed(1)}</td>
+      <td class="note">${s.split_reason || '处理器边界/连续放置'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderMoves(r) {
+  if (!r.plan.moves.length) {
+    $('moveRows').innerHTML = '<tr><td colspan="5" class="muted">无跨段搬运 — 所有算子在同一处理器连续执行</td></tr>';
+    return;
+  }
+  $('moveRows').innerHTML = r.plan.moves.map(m => {
+    const t = r.graph.tensors[m.tensor_name];
+    return `<tr>
+      <td><code>${m.tensor_name}</code></td>
+      <td>${m.direction}</td>
+      <td>${fmtBytes(m.bytes)}</td>
+      <td class="muted">[${t.shape.join(', ')}]</td>
+      <td class="muted">${t.dtype}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderEligibility(r) {
+  $('eligRows').innerHTML = r.eligibility.map(e => `<tr>
+    <td><code>${e.op_name}</code></td>
+    <td>${e.op_type}</td>
+    <td>${e.npu_ok ? '<span class="ok">✓ 支持</span>' : '<span class="warn">✗ 不支持</span>'}</td>
+    <td>${e.npu_prec ? '<span class="badge prec">'+e.npu_prec+'</span>' : '—'}</td>
+    <td class="note">${e.reasons.length ? e.reasons.join('; ') : '可放加速器'}</td>
+  </tr>`).join('');
+}
+
+loadLists().catch(e => {
+  $('errorBox').style.display = 'block';
+  $('errorBox').textContent = '加载模型/机型列表失败: ' + e.message;
+});
+</script>
+</body>
+</html>

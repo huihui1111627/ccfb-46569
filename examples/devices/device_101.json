@@ -1,0 +1,167 @@
+{
+  "name": "phone_0101",
+  "vendor": "Lumen",
+  "has_accelerator": false,
+  "memory_bytes": 3145728,
+  "host_memory_bytes": 3145728,
+  "timing_us": {
+    "add": {
+      "cpu": {
+        "fixed_us": 36,
+        "per_elem_us": 0.123,
+        "per_mac_us": 0.036
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "batchnorm": {
+      "cpu": {
+        "fixed_us": 40,
+        "per_elem_us": 0.093,
+        "per_mac_us": 0.077
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "concat": {
+      "cpu": {
+        "fixed_us": 38,
+        "per_elem_us": 0.057,
+        "per_mac_us": 0.033
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "conv2d": {
+      "cpu": {
+        "fixed_us": 10,
+        "per_elem_us": 0.086,
+        "per_mac_us": 0.015
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "depthwise_conv2d": {
+      "cpu": {
+        "fixed_us": 37,
+        "per_elem_us": 0.071,
+        "per_mac_us": 0.029
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "matmul": {
+      "cpu": {
+        "fixed_us": 8,
+        "per_elem_us": 0.101,
+        "per_mac_us": 0.039
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "mul": {
+      "cpu": {
+        "fixed_us": 24,
+        "per_elem_us": 0.044,
+        "per_mac_us": 0.041
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "pool2d": {
+      "cpu": {
+        "fixed_us": 5,
+        "per_elem_us": 0.203,
+        "per_mac_us": 0.08
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "relu": {
+      "cpu": {
+        "fixed_us": 7,
+        "per_elem_us": 0.079,
+        "per_mac_us": 0.068
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "reshape": {
+      "cpu": {
+        "fixed_us": 25,
+        "per_elem_us": 0.215,
+        "per_mac_us": 0.032
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "sigmoid": {
+      "cpu": {
+        "fixed_us": 38,
+        "per_elem_us": 0.236,
+        "per_mac_us": 0.046
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "softmax": {
+      "cpu": {
+        "fixed_us": 2,
+        "per_elem_us": 0.149,
+        "per_mac_us": 0.018
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "tanh": {
+      "cpu": {
+        "fixed_us": 34,
+        "per_elem_us": 0.085,
+        "per_mac_us": 0.056
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "transpose": {
+      "cpu": {
+        "fixed_us": 34,
+        "per_elem_us": 0.141,
+        "per_mac_us": 0.06
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    }
+  },
+  "link": {
+    "host_to_npu_mbps": 0,
+    "npu_to_host_mbps": 0
+  }
+}

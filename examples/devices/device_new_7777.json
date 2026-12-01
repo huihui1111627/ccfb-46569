@@ -1,0 +1,217 @@
+{
+  "name": "phone_7777",
+  "vendor": "Lumen",
+  "has_accelerator": true,
+  "npu": {
+    "name": "npu_fa46",
+    "supported_ops": {
+      "add": [
+        "fp32",
+        "fp16"
+      ],
+      "depthwise_conv2d": [
+        "fp32",
+        "fp16"
+      ],
+      "matmul": [
+        "int8",
+        "fp16",
+        "fp32"
+      ],
+      "mul": [
+        "fp16"
+      ],
+      "relu": [
+        "fp16"
+      ],
+      "reshape": [
+        "int8",
+        "fp16"
+      ],
+      "sigmoid": [
+        "fp16"
+      ],
+      "softmax": [
+        "int8",
+        "fp16",
+        "fp32"
+      ],
+      "transpose": [
+        "int8",
+        "fp16",
+        "fp32"
+      ]
+    }
+  },
+  "memory_bytes": 40960,
+  "host_memory_bytes": 4194304,
+  "timing_us": {
+    "add": {
+      "cpu": {
+        "fixed_us": 10,
+        "per_elem_us": 0.215,
+        "per_mac_us": 0.044
+      },
+      "npu": {
+        "fixed_us": 85,
+        "per_elem_us": 0.019,
+        "per_mac_us": 0.017
+      }
+    },
+    "batchnorm": {
+      "cpu": {
+        "fixed_us": 9,
+        "per_elem_us": 0.097,
+        "per_mac_us": 0.043
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "concat": {
+      "cpu": {
+        "fixed_us": 6,
+        "per_elem_us": 0.15,
+        "per_mac_us": 0.079
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "conv2d": {
+      "cpu": {
+        "fixed_us": 26,
+        "per_elem_us": 0.109,
+        "per_mac_us": 0.055
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "depthwise_conv2d": {
+      "cpu": {
+        "fixed_us": 6,
+        "per_elem_us": 0.233,
+        "per_mac_us": 0.075
+      },
+      "npu": {
+        "fixed_us": 104,
+        "per_elem_us": 0.031,
+        "per_mac_us": 0.013
+      }
+    },
+    "matmul": {
+      "cpu": {
+        "fixed_us": 29,
+        "per_elem_us": 0.052,
+        "per_mac_us": 0.039
+      },
+      "npu": {
+        "fixed_us": 60,
+        "per_elem_us": 0.024,
+        "per_mac_us": 0.003
+      }
+    },
+    "mul": {
+      "cpu": {
+        "fixed_us": 20,
+        "per_elem_us": 0.068,
+        "per_mac_us": 0.047
+      },
+      "npu": {
+        "fixed_us": 85,
+        "per_elem_us": 0.013,
+        "per_mac_us": 0.002
+      }
+    },
+    "pool2d": {
+      "cpu": {
+        "fixed_us": 24,
+        "per_elem_us": 0.083,
+        "per_mac_us": 0.055
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "relu": {
+      "cpu": {
+        "fixed_us": 24,
+        "per_elem_us": 0.136,
+        "per_mac_us": 0.012
+      },
+      "npu": {
+        "fixed_us": 86,
+        "per_elem_us": 0.043,
+        "per_mac_us": 0.012
+      }
+    },
+    "reshape": {
+      "cpu": {
+        "fixed_us": 20,
+        "per_elem_us": 0.214,
+        "per_mac_us": 0.038
+      },
+      "npu": {
+        "fixed_us": 52,
+        "per_elem_us": 0.042,
+        "per_mac_us": 0.001
+      }
+    },
+    "sigmoid": {
+      "cpu": {
+        "fixed_us": 30,
+        "per_elem_us": 0.046,
+        "per_mac_us": 0.035
+      },
+      "npu": {
+        "fixed_us": 22,
+        "per_elem_us": 0.026,
+        "per_mac_us": 0.01
+      }
+    },
+    "softmax": {
+      "cpu": {
+        "fixed_us": 20,
+        "per_elem_us": 0.215,
+        "per_mac_us": 0.047
+      },
+      "npu": {
+        "fixed_us": 20,
+        "per_elem_us": 0.05,
+        "per_mac_us": 0.014
+      }
+    },
+    "tanh": {
+      "cpu": {
+        "fixed_us": 6,
+        "per_elem_us": 0.197,
+        "per_mac_us": 0.042
+      },
+      "npu": {
+        "fixed_us": 0,
+        "per_elem_us": 0
+      }
+    },
+    "transpose": {
+      "cpu": {
+        "fixed_us": 39,
+        "per_elem_us": 0.142,
+        "per_mac_us": 0.048
+      },
+      "npu": {
+        "fixed_us": 55,
+        "per_elem_us": 0.024,
+        "per_mac_us": 0.014
+      }
+    }
+  },
+  "link": {
+    "host_to_npu_mbps": 14163,
+    "npu_to_host_mbps": 18247
+  }
+}
